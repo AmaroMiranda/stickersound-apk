@@ -1,17 +1,19 @@
-# StickerSound — APK
+# FigSom WPP — APK
 
-Figurinhas **com som** para o WhatsApp, feitas no próprio celular a partir de um vídeo.
+Crie figurinhas **com som** para o WhatsApp a partir de vídeos, GIFs e imagens, direto no celular.
 
-Este repositório tem só os APKs de teste (o código-fonte não fica aqui). Baixe na aba **Releases**.
+Este repositório contém apenas os APKs (o código-fonte não fica aqui). Baixe a versão mais recente na aba **Releases**.
 
 ## Como funciona
 
-1. **Conectar sua conta:** o app entra como um "aparelho conectado" da sua conta (como o WhatsApp Web), por código de pareamento.
-2. **Escolher um vídeo:** o app gera a figurinha e o som no próprio celular.
-3. **Adicionar ao WhatsApp:** o app envia a figurinha sonora para a sua conversa com você mesmo ("Você"). Lá, toque nela e escolha **Adicionar às favoritas**.
+1. **Conecte sua conta:** o app entra como um "aparelho conectado" da sua conta (como o WhatsApp Web), por código de pareamento.
+2. **Escolha a mídia e ajuste:** trecho da animação, enquadramento e o trecho do som (do próprio vídeo ou de outro arquivo).
+3. **Adicione ao WhatsApp:** a figurinha é enviada para a sua conversa com você mesmo; toque nela e selecione **Adicionar às favoritas**.
 
-## Atenção
+## Avisos
 
-- É um **cliente não oficial**. O WhatsApp pode suspender ou banir a conta que usar. Use por sua conta e risco.
-- Protótipo: a figurinha sai **parada** (um quadro do vídeo) com o som; a animada vem depois.
-- Requer Android 10 ou mais novo (arm64).
+- Cliente **não oficial**: o WhatsApp pode suspender ou banir a conta que usar. Use por sua conta e risco.
+- O app conta apenas o número de instalações e de figurinhas criadas — nenhum dado pessoal.
+- Requer Android 10 ou mais novo (64 bits).
+
+Criado por Amaro Miranda — [@amaro_miranda1](https://instagram.com/amaro_miranda1)
