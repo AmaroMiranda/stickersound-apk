@@ -1,0 +1,34 @@
+name: Relatar um problema
+description: Algo não funcionou no FigSom WPP
+title: "[Problema] "
+labels: ["problema"]
+body:
+  - type: markdown
+    attributes:
+      value: Obrigado por avisar! Quanto mais detalhes, mais rápido dá para corrigir. **Não coloque seu número de telefone nem códigos de conexão aqui** — esta página é pública.
+  - type: textarea
+    id: oque
+    attributes:
+      label: O que aconteceu?
+      description: Conte o que você estava fazendo e o que deu errado.
+    validations:
+      required: true
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do app
+      description: Em ⓘ Sobre, no topo da tela.
+      placeholder: "0.2.7"
+    validations:
+      required: true
+  - type: input
+    id: celular
+    attributes:
+      label: Celular e versão do Android
+      placeholder: "Samsung Galaxy A54, Android 14"
+  - type: textarea
+    id: detalhes
+    attributes:
+      label: Detalhes técnicos
+      description: No app, ⓘ Sobre → Detalhes técnicos → Copiar, e cole aqui.
+      render: text

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FigSom WPP — figurinhas com som para o WhatsApp</title>
+<meta name="description" content="Transforme vídeos, GIFs e imagens em figurinhas que tocam som no WhatsApp, direto no celular.">
+<meta property="og:title" content="FigSom WPP — figurinhas com som">
+<meta property="og:description" content="Transforme vídeos, GIFs e imagens em figurinhas que tocam som no WhatsApp, direto no celular.">
+<meta property="og:image" content="https://amaromiranda.github.io/stickersound-apk/assets/banner.png">
+<meta property="og:url" content="https://amaromiranda.github.io/stickersound-apk/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FF4D8D">
+<link rel="icon" href="assets/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--fundo:#FFF7EE;--sup:#FFFFFF;--sup2:#FBEEE3;--tinta:#1F1630;--suave:#5E536B;--borda:#EADBCE;--rosa:#FF4D8D;--ambar:#FFB020;--menta:#2FD39A;--link:#C2185B}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:17px/1.6 Nunito,system-ui,sans-serif}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;margin:0}
+a{color:var(--link)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 26px;border-radius:16px;font:700 1.1rem Fredoka,sans-serif;text-decoration:none;color:var(--tinta);background:var(--sup);border:2.5px solid var(--tinta);box-shadow:4px 4px 0 var(--tinta);transition:transform .11s ease-out,box-shadow .11s ease-out}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--tinta)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--tinta)}
+.btn:focus-visible{outline:3px solid var(--ambar);outline-offset:4px}
+.btn small{font:600 .85rem Nunito,sans-serif;opacity:.75}
+.btn.pri{background:var(--ambar)}
+/* hero */
+.hero{background:var(--rosa);border-bottom:2.5px solid var(--tinta);overflow:hidden}
+.hero .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:40px;padding-top:28px;padding-bottom:56px}
+.topo{display:flex;align-items:center;justify-content:space-between;padding-top:20px}
+.marca{display:flex;align-items:center;gap:10px;font:700 1.35rem Fredoka,sans-serif;color:var(--tinta);text-decoration:none}
+.marca img{width:42px;height:42px;border-radius:12px;border:2px solid var(--tinta)}
+.topo nav a{color:var(--tinta);font-weight:700;text-decoration:none;margin-left:20px}
+.topo nav a:hover{text-decoration:underline}
+.texto{flex:1 1 420px;min-width:0}
+.selo{display:inline-block;background:var(--sup);border:2px solid var(--tinta);border-radius:999px;padding:4px 14px;font-weight:800;font-size:.9rem;transform:rotate(-2deg)}
+.hero h1{font-size:clamp(2.8rem,7vw,4.6rem);font-weight:700;margin:18px 0 14px;letter-spacing:-.01em}
+.hero p.sub{font-size:1.25rem;max-width:30ch;margin:0 0 28px;font-weight:600}
+.acoes{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.nota{margin-top:14px;font-size:.95rem;font-weight:600}
+.fone{flex:0 1 330px;margin:0 auto;position:relative}
+.fone img{width:100%;display:block;border:2.5px solid var(--tinta);border-radius:30px;box-shadow:8px 8px 0 var(--tinta);transform:rotate(2.5deg)}
+.adesivo{position:absolute;background:var(--sup);border:2.5px solid var(--tinta);border-radius:18px;padding:10px 14px;font:700 1rem Fredoka,sans-serif;box-shadow:3px 3px 0 var(--tinta);display:flex;align-items:center;gap:8px}
+.a1{left:-34px;top:18%;transform:rotate(-8deg)}
+.a2{right:-22px;bottom:16%;transform:rotate(6deg);background:var(--menta)}
+.onda{display:flex;gap:3px;align-items:center;height:18px}
+.onda i{display:block;width:3px;border-radius:2px;background:var(--tinta)}
+/* seções */
+section{padding:72px 0}
+.titulo{font-size:clamp(2rem,4.5vw,2.8rem);margin-bottom:10px}
+.lead{color:var(--suave);font-size:1.1rem;margin:0 0 36px;max-width:56ch}
+.passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;counter-reset:p}
+.passo{background:var(--sup);border:2px solid var(--borda);border-radius:20px;padding:24px}
+.passo::before{counter-increment:p;content:counter(p);display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--rosa);border:2px solid var(--tinta);font:700 1.3rem Fredoka,sans-serif;margin-bottom:14px}
+.passo h3{font-size:1.3rem;margin-bottom:6px}
+.passo p{margin:0;color:var(--suave)}
+.telas{display:flex;gap:18px;overflow-x:auto;padding:6px 6px 22px;scroll-snap-type:x mandatory}
+.telas figure{margin:0;flex:0 0 230px;scroll-snap-align:start}
+.telas img{width:100%;border-radius:22px;border:2px solid var(--tinta);display:block}
+.telas figcaption{font-weight:700;margin-top:10px;text-align:center}
+.recursos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.rec{display:flex;gap:16px;align-items:flex-start;background:var(--sup);border-radius:20px;padding:22px;border:2px solid var(--borda)}
+.rec svg{flex:0 0 auto;width:44px;height:44px;padding:9px;border-radius:14px;background:var(--sup2);stroke:var(--tinta)}
+.rec h3{font-size:1.2rem;margin-bottom:4px}
+.rec p{margin:0;color:var(--suave)}
+.faixa{background:var(--sup2);border-top:2px solid var(--borda);border-bottom:2px solid var(--borda)}
+details{background:var(--sup);border:2px solid var(--borda);border-radius:16px;padding:0 20px;margin-bottom:12px}
+summary{cursor:pointer;font:600 1.15rem Fredoka,sans-serif;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:'+';font-size:1.5rem;line-height:1}
+details[open] summary::after{content:'−'}
+details p{margin:0 0 18px;color:var(--suave)}
+.aviso{display:flex;gap:16px;background:#FFF1C9;border:2px solid var(--tinta);border-radius:20px;padding:22px;margin-top:28px}
+.aviso svg{flex:0 0 28px}
+.aviso p{margin:0}
+.final{text-align:center;background:var(--rosa);border-top:2.5px solid var(--tinta)}
+.final h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:22px}
+footer{padding:30px 0 40px;color:var(--suave);font-size:.95rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media (max-width:640px){.topo nav{display:none}.a1{left:-8px}.a2{right:-4px}section{padding:56px 0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<div class="wrap topo">
+<a class="marca" href="#"><img src="assets/icone.png" alt="">FigSom WPP</a>
+<nav aria-label="Seções"><a href="#como">Como funciona</a><a href="#duvidas">Dúvidas</a><a href="https://github.com/AmaroMiranda/stickersound-apk/releases">Versões</a></nav>
+</div>
+<div class="wrap">
+<div class="texto">
+<span class="selo">Para Android</span>
+<h1>Figurinhas com som.</h1>
+<p class="sub">Do seu vídeo, GIF ou imagem para o WhatsApp — tocando o áudio que você escolher.</p>
+<div class="acoes">
+<a class="btn pri baixar" href="https://github.com/AmaroMiranda/stickersound-apk/releases/latest">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+<span>Baixar o app <small class="ver"></small></span>
+</a>
+<a class="btn" href="#como">Ver como funciona</a>
+</div>
+<p class="nota">Android 10 ou mais novo · instale o APK e ele se atualiza sozinho</p>
+</div>
+<div class="fone">
+<img src="assets/telas/1-inicio.jpg" alt="Tela inicial do FigSom WPP">
+<span class="adesivo a1"><span class="onda" aria-hidden="true"><i style="height:6px"></i><i style="height:14px"></i><i style="height:18px"></i><i style="height:10px"></i><i style="height:15px"></i><i style="height:7px"></i></span>com som</span>
+<span class="adesivo a2">até 10 s</span>
+</div>
+</div>
+</header>
+
+<main>
+<section id="como">
+<div class="wrap">
+<h2 class="titulo">Três passos, um minuto.</h2>
+<p class="lead">Nada de bot, nada de computador. Tudo acontece no seu celular.</p>
+<div class="passos">
+<div class="passo"><h3>Escolha a mídia</h3><p>Um vídeo, GIF ou imagem da galeria. O app enquadra no quadrado ou mantém a imagem inteira com fundo transparente.</p></div>
+<div class="passo"><h3>Ajuste o trecho e o som</h3><p>Ouça o som inteiro, toque na onda para ouvir dali e marque <b>Começar aqui</b>. Pode usar o áudio do vídeo ou outro som.</p></div>
+<div class="passo"><h3>Mande para o WhatsApp</h3><p>A figurinha chega na sua conversa com você mesmo. Toque nela, favorite e use em qualquer conversa.</p></div>
+</div>
+</div>
+</section>
+
+<section class="faixa" aria-label="Telas do app">
+<div class="wrap">
+<h2 class="titulo">Feito para ser simples.</h2>
+<p class="lead">Arraste para ver as telas.</p>
+<div class="telas" tabindex="0">
+<figure><img src="assets/telas/1-inicio.jpg" alt="Tela inicial" loading="lazy"><figcaption>Comece por aqui</figcaption></figure>
+<figure><img src="assets/telas/2-som2.jpg" alt="Escolha do trecho do som" loading="lazy"><figcaption>Escolha o som</figcaption></figure>
+<figure><img src="assets/telas/3-creditos.jpg" alt="Créditos da figurinha" loading="lazy"><figcaption>Seus créditos</figcaption></figure>
+<figure><img src="assets/telas/4-pronta.jpg" alt="Figurinha pronta" loading="lazy"><figcaption>Pronta em segundos</figcaption></figure>
+<figure><img src="assets/telas/5-conta.jpg" alt="Conexão da conta" loading="lazy"><figcaption>Conecte uma vez</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<h2 class="titulo">Tudo o que você precisa.</h2>
+<p class="lead">Sem anúncio, sem cadastro, sem marca d'água.</p>
+<div class="recursos">
+<div class="rec"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg><div><h3>O som que você quiser</h3><p>Áudio do próprio vídeo, uma música, uma mensagem de voz ou o som de outro vídeo.</p></div></div>
+<div class="rec"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2"/></svg><div><h3>Ouça antes de escolher</h3><p>A onda mostra onde está cada parte do som. Toque em qualquer ponto para ouvir dali.</p></div></div>
+<div class="rec"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg><div><h3>Do seu jeito</h3><p>Recorte quadrado ou imagem inteira com fundo transparente, animada ou parada.</p></div></div>
+<div class="rec"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><div><h3>Seus créditos</h3><p>Nome do pacote e autor aparecem para quem tocar na figurinha, como nas dos bots.</p></div></div>
+<div class="rec"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 11-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><div><h3>Atualiza sozinho</h3><p>Quando sai versão nova, o app avisa e instala com um toque.</p></div></div>
+<div class="rec"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><div><h3>Sem dado pessoal</h3><p>O app conta só instalações e figurinhas criadas. Suas conversas não são lidas.</p></div></div>
+</div>
+</div>
+</section>
+
+<section id="duvidas" class="faixa">
+<div class="wrap" style="max-width:820px">
+<h2 class="titulo">Dúvidas</h2>
+<p class="lead">As perguntas mais comuns, respondidas.</p>
+<details><summary>Como instalo?</summary><p>Toque em <b>Baixar o app</b>, abra o arquivo baixado e toque em <b>Instalar</b>. Se o Android pedir, permita instalar apps desta fonte (Configurações → Instalar apps desconhecidos). Depois disso, as próximas versões chegam pelo próprio app.</p></details>
+<details><summary>Como conecto minha conta?</summary><p>No app, toque no ícone de conta, confira seu número e toque em <b>Gerar código</b>. No WhatsApp, vá em <b>Dispositivos conectados → Conectar dispositivo → Conectar com número de telefone</b> e <b>digite</b> o código (o WhatsApp não aceita colar). O código vale por uns 2 minutos.</p></details>
+<details><summary>O app lê minhas conversas?</summary><p>Não. Ele entra como um aparelho conectado, como o WhatsApp Web, e só envia as figurinhas que você pedir, sempre para a sua conversa com você mesmo. Dá para desconectar a qualquer momento pelo app ou em Dispositivos conectados.</p></details>
+<details><summary>Por que a figurinha não entra direto num pacote?</summary><p>O recurso oficial de pacotes do WhatsApp não aceita áudio: a figurinha entraria muda. Por isso ela chega na sua conversa e você favorita — assim fica com som em qualquer conversa.</p></details>
+<details><summary>Encontrei um problema. O que faço?</summary><p>Conte o que aconteceu numa <a href="https://github.com/AmaroMiranda/stickersound-apk/issues/new/choose">issue no GitHub</a>. Ajuda muito colar os Detalhes técnicos (no app: Sobre → Detalhes técnicos → Copiar).</p></details>
+<div class="aviso" role="note">
+<svg viewBox="0 0 24 24" fill="none" stroke="#1F1630" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>
+<p><b>App não oficial.</b> O FigSom WPP não tem ligação com o WhatsApp nem com a Meta. O WhatsApp pode suspender ou banir contas que usam apps não oficiais. Use por sua conta e risco.</p>
+</div>
+</div>
+</section>
+
+<section class="final">
+<div class="wrap">
+<h2>Bora fazer figurinha que fala?</h2>
+<a class="btn pri baixar" href="https://github.com/AmaroMiranda/stickersound-apk/releases/latest">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+<span>Baixar o app <small class="ver"></small></span>
+</a>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<span>Criado por <b>Amaro Miranda</b> · <a href="https://instagram.com/amaro_miranda1">@amaro_miranda1</a></span>
+<span><a href="privacidade/">Política de privacidade</a> · <a href="https://github.com/AmaroMiranda/stickersound-apk/releases">Todas as versões</a></span>
+</div>
+</footer>
+
+<script>
+// Liga os botões direto ao APK da versão mais recente (sem isso, levam à página da versão).
+fetch('https://api.github.com/repos/AmaroMiranda/stickersound-apk/releases/latest')
+  .then(function (r) { return r.ok ? r.json() : null; })
+  .then(function (rel) {
+    if (!rel || !rel.assets) return;
+    var apk = rel.assets.find(function (a) { return /\.apk$/.test(a.name); });
+    if (!apk) return;
+    var mb = Math.round(apk.size / 1048576);
+    document.querySelectorAll('a.baixar').forEach(function (a) { a.href = apk.browser_download_url; });
+    document.querySelectorAll('.ver').forEach(function (s) { s.textContent = '· ' + rel.tag_name.replace(/^v/, '') + ' · ' + mb + ' MB'; });
+  })
+  .catch(function () {});
+</script>
+</body>
+</html>

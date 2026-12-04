@@ -1,0 +1,12 @@
+name: Sugerir uma ideia
+description: Algo que deixaria o FigSom WPP melhor
+title: "[Ideia] "
+labels: ["ideia"]
+body:
+  - type: textarea
+    id: ideia
+    attributes:
+      label: Qual é a ideia?
+      description: O que você gostaria de fazer no app e por quê.
+    validations:
+      required: true
