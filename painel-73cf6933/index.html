@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel FigSom</title>
+<link rel="icon" href="../assets/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--creme:#FFF7EE;--rosa:#FF4D8D;--rosa-esc:#D6336F;--tinta:#1F1630;--tinta2:#5A4E6B;--ambar:#FFB020;--linha:#EADFD2;--branco:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--creme);color:var(--tinta);font-family:Nunito,system-ui,sans-serif;line-height:1.5}
+  .v{font-variant-numeric:tabular-nums lining-nums}
+  main{max-width:860px;margin:0 auto;padding:24px 16px 48px}
+  header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+  header>*{min-width:0}
+  @media (max-width:520px){#atualizar{width:100%}.num{font-size:40px}}
+  header img{width:44px;height:44px;border-radius:12px;border:2px solid var(--tinta)}
+  h1{font-family:Fredoka,sans-serif;font-size:26px;margin:0;line-height:1.1}
+  .sub{font-size:14px;color:var(--tinta2)}
+  .grow{flex:1}
+  button{font:800 16px Nunito,sans-serif;background:var(--rosa);color:#fff;border:2px solid var(--tinta);border-radius:14px;padding:12px 18px;min-height:48px;box-shadow:3px 3px 0 var(--tinta);cursor:pointer;touch-action:manipulation;transition:transform .12s ease,box-shadow .12s ease}
+  button:hover{background:var(--rosa-esc)}
+  button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--tinta)}
+  button:disabled{opacity:.6;cursor:progress}
+  button:focus-visible{outline:3px solid var(--ambar);outline-offset:2px}
+  .estado{font-size:14px;color:var(--tinta2);margin:-8px 0 16px;min-height:21px}
+  .estado.erro{color:#A12C3A;font-weight:700}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:14px;margin-bottom:18px}
+  .card{background:var(--branco);border:2px solid var(--tinta);border-radius:18px;box-shadow:4px 4px 0 var(--tinta);padding:16px 18px}
+  .rot{font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--tinta2)}
+  .num{font-family:Nunito,sans-serif;font-weight:800;font-size:48px;line-height:1.1;margin:4px 0}
+  .delta{font-size:14px;color:var(--tinta2)}
+  .delta b{color:var(--tinta)}
+  .graf{margin-bottom:14px}
+  .graf h2{font-family:Fredoka,sans-serif;font-size:18px;margin:0 0 6px}
+  svg{display:block;width:100%;height:auto;overflow:visible}
+  .eixo{font:12px Nunito,sans-serif;fill:var(--tinta2)}
+  .tip{position:fixed;pointer-events:none;background:var(--tinta);color:#fff;font-size:13px;padding:6px 10px;border-radius:10px;display:none;z-index:10;white-space:nowrap}
+  details{margin-top:8px}
+  summary{cursor:pointer;font-weight:800;padding:8px 0}
+  table{width:100%;border-collapse:collapse;font-size:14px;background:var(--branco);border:2px solid var(--tinta);border-radius:12px;overflow:hidden}
+  th,td{padding:8px 12px;text-align:right;border-bottom:1px solid var(--linha)}
+  th:first-child,td:first-child{text-align:left}
+  th{background:#FFE9F1}
+  .nota{font-size:13px;color:var(--tinta2);margin-top:18px}
+  @media (prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="../assets/icone.png" alt="">
+    <div class="grow">
+      <h1>Painel FigSom</h1>
+      <div class="sub">Instalações e figurinhas criadas, lidas ao vivo do contador</div>
+    </div>
+    <button id="atualizar" type="button">Atualizar</button>
+  </header>
+  <div id="estado" class="estado" role="status" aria-live="polite">Lendo…</div>
+
+  <section class="kpis">
+    <div class="card">
+      <div class="rot">Instalações</div>
+      <div class="num v" id="nInst">–</div>
+      <div class="delta v" id="dInst"></div>
+    </div>
+    <div class="card">
+      <div class="rot">Figurinhas criadas</div>
+      <div class="num v" id="nFig">–</div>
+      <div class="delta v" id="dFig"></div>
+    </div>
+    <div class="card">
+      <div class="rot">Figurinhas por instalação</div>
+      <div class="num v" id="nRazao">–</div>
+      <div class="delta">média desde o lançamento</div>
+    </div>
+  </section>
+
+  <section class="card graf">
+    <h2>Instalações ao longo do tempo</h2>
+    <div id="gInst"></div>
+  </section>
+  <section class="card graf">
+    <h2>Figurinhas criadas ao longo do tempo</h2>
+    <div id="gFig"></div>
+  </section>
+
+  <details>
+    <summary>Ver todas as leituras</summary>
+    <table>
+      <thead><tr><th>Quando</th><th>Instalações</th><th>Figurinhas</th></tr></thead>
+      <tbody id="tabela" class="v"></tbody>
+    </table>
+  </details>
+
+  <p class="nota">O contador guarda só o total atual. O histórico do gráfico junta as leituras anteriores com as que este aparelho fez ao tocar em Atualizar (ficam salvas só neste navegador). Instalação conta na 1ª abertura do app; versões de teste e emulador não contam.</p>
+</main>
+<div class="tip v" id="tip"></div>
+
+<script>
+const BASE = "https://abacus.jasoncameron.dev/get/figsomwpp-4093055a/";
+const SEMENTE = [
+  ["2026-12-01T20:17:00Z", 0, 0],
+  ["2026-12-02T10:59:00Z", 4, 6],
+  ["2026-12-02T22:56:48Z", 10, 29],
+  ["2026-12-03T12:21:23Z", 10, 29],
+  ["2026-12-04T23:57:54Z", 18, 38]
+].map(([m, i, f]) => ({ m, i, f }));
+const CHAVE = "figsom-painel-leituras";
+
+function locais() { try { return JSON.parse(localStorage.getItem(CHAVE)) || []; } catch { return []; } }
+function salvar(l) { try { localStorage.setItem(CHAVE, JSON.stringify(l)); } catch {} }
+function historico() {
+  const todos = [...SEMENTE, ...locais()].sort((a, b) => a.m.localeCompare(b.m));
+  // mantém só leituras que mudaram algo, mais a última
+  return todos.filter((r, k) => k === 0 || k === todos.length - 1 || r.i !== todos[k - 1].i || r.f !== todos[k - 1].f);
+}
+const fmtData = new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+const fmtN = new Intl.NumberFormat("pt-BR");
+
+async function ler(nome) {
+  const r = await fetch(BASE + nome, { cache: "no-store" });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  const j = await r.json();
+  return Number(j.value) || 0;
+}
+
+function deltaTxt(atual, campo) {
+  const h = historico(), agora = Date.now();
+  const ref24 = [...h].reverse().find(r => agora - Date.parse(r.m) >= 24 * 3600e3);
+  if (!ref24) return "";
+  const d = atual - ref24[campo];
+  return `<b>${d >= 0 ? "+" : ""}${fmtN.format(d)}</b> nas últimas 24 h`;
+}
+
+const tip = document.getElementById("tip");
+function grafico(el, campo, cor) {
+  const h = historico();
+  const W = 800, H = 220, pe = 36, pd = 16, pt = 14, pb = 28;
+  const t0 = Date.parse(h[0].m), t1 = Math.max(Date.parse(h[h.length - 1].m), t0 + 1);
+  const maxV = Math.max(4, ...h.map(r => r[campo]));
+  const passo = Math.pow(10, Math.floor(Math.log10(maxV)));
+  const topo = Math.ceil(maxV / passo) * passo;
+  const x = t => pe + (t - t0) / (t1 - t0) * (W - pe - pd);
+  const y = v => pt + (1 - v / topo) * (H - pt - pb);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfico de ${campo === "i" ? "instalações" : "figurinhas"}">`;
+  for (let k = 0; k <= 4; k++) {
+    const v = topo * k / 4, yy = y(v);
+    s += `<line x1="${pe}" x2="${W - pd}" y1="${yy}" y2="${yy}" stroke="#EADFD2" stroke-width="1"/>`;
+    s += `<text class="eixo" x="${pe - 6}" y="${yy + 4}" text-anchor="end">${fmtN.format(Math.round(v))}</text>`;
+  }
+  const dias = new Set();
+  for (let t = t0; t <= t1; t += 3600e3) {
+    const d = new Date(t); const k = d.toDateString();
+    if (!dias.has(k) && d.getHours() === 0) { dias.add(k);
+      s += `<text class="eixo" x="${x(t)}" y="${H - 6}" text-anchor="middle">${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}</text>`; }
+  }
+  const pts = h.map(r => [x(Date.parse(r.m)), y(r[campo])]);
+  s += `<path d="M${pts[0][0]} ${y(0)} ${pts.map(p => "L" + p.join(" ")).join(" ")} L${pts[pts.length - 1][0]} ${y(0)}Z" fill="${cor}" opacity=".12"/>`;
+  s += `<polyline points="${pts.map(p => p.join(",")).join(" ")}" fill="none" stroke="${cor}" stroke-width="2" stroke-linejoin="round"/>`;
+  h.forEach((r, k) => {
+    const [px, py] = pts[k];
+    s += `<circle cx="${px}" cy="${py}" r="5" fill="${cor}" stroke="#fff" stroke-width="2"/>`;
+    s += `<circle cx="${px}" cy="${py}" r="16" fill="transparent" data-k="${k}" style="cursor:pointer"/>`;
+  });
+  s += "</svg>";
+  el.innerHTML = s;
+  el.querySelectorAll("[data-k]").forEach(c => {
+    const r = h[+c.dataset.k];
+    const mostrar = e => { tip.style.display = "block"; tip.textContent = `${fmtData.format(new Date(r.m))} · ${fmtN.format(r[campo])}`;
+      const p = e.touches ? e.touches[0] : e; tip.style.left = (p.clientX + 12) + "px"; tip.style.top = (p.clientY - 36) + "px"; };
+    c.addEventListener("pointerenter", mostrar); c.addEventListener("pointermove", mostrar);
+    c.addEventListener("pointerleave", () => tip.style.display = "none");
+  });
+}
+
+function tabela() {
+  document.getElementById("tabela").innerHTML = [...historico()].reverse()
+    .map(r => `<tr><td>${fmtData.format(new Date(r.m))}</td><td>${fmtN.format(r.i)}</td><td>${fmtN.format(r.f)}</td></tr>`).join("");
+}
+
+function desenhar(atual) {
+  if (atual) {
+    document.getElementById("nInst").textContent = fmtN.format(atual.i);
+    document.getElementById("nFig").textContent = fmtN.format(atual.f);
+    document.getElementById("nRazao").textContent = atual.i ? (atual.f / atual.i).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) : "–";
+    document.getElementById("dInst").innerHTML = deltaTxt(atual.i, "i");
+    document.getElementById("dFig").innerHTML = deltaTxt(atual.f, "f");
+  }
+  grafico(document.getElementById("gInst"), "i", "#FF4D8D");
+  grafico(document.getElementById("gFig"), "f", "#6B4FD8");
+  tabela();
+}
+
+const botao = document.getElementById("atualizar"), estado = document.getElementById("estado");
+async function atualizar() {
+  botao.disabled = true; estado.className = "estado"; estado.textContent = "Lendo…";
+  try {
+    const [i, f] = await Promise.all([ler("instalacoes"), ler("figurinhas")]);
+    const atual = { m: new Date().toISOString(), i, f };
+    const l = locais(); l.push(atual); salvar(l.slice(-500));
+    desenhar(atual);
+    estado.textContent = "Lido agora, às " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  } catch (e) {
+    const u = historico().at(-1);
+    desenhar(u);
+    estado.className = "estado erro";
+    estado.textContent = "Não consegui ler o contador agora (" + e.message + "). Mostrando a última leitura, de " + fmtData.format(new Date(u.m)) + ". Tente de novo.";
+  } finally { botao.disabled = false; }
+}
+botao.addEventListener("click", atualizar);
+atualizar();
+</script>
+</body>
+</html>
